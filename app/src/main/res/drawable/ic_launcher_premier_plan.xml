@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icône : une cible (cercle de zone) et un point de destination. Zone sûre 66 dp centrée. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FDFCF9"
+        android:strokeWidth="4"
+        android:pathData="M54,30 A24,24 0 1,1 53.99,30 Z" />
+    <path
+        android:fillColor="#B5462F"
+        android:strokeColor="#FDFCF9"
+        android:strokeWidth="3"
+        android:pathData="M54,44 A10,10 0 1,1 53.99,44 Z" />
+</vector>

@@ -1,0 +1,51 @@
+name: Construire l'APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # Gradle 8.11.1 (Android Gradle Plugin 8.7.3 exige au moins 8.9). Pas de wrapper à maintenir.
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Clé de signature (si les secrets sont définis)
+        if: env.KEYSTORE_B64 != ''
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/alarme.jks"
+          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/alarme.jks" >> "$GITHUB_ENV"
+
+      - name: APK signé (release)
+        if: env.KEYSTORE_B64 != ''
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: gradle --no-daemon assembleRelease
+
+      - name: APK de débogage (aucune clé définie)
+        if: env.KEYSTORE_B64 == ''
+        run: gradle --no-daemon assembleDebug
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: alarme-proximite-apk
+          path: app/build/outputs/apk/**/*.apk
+          if-no-files-found: error
