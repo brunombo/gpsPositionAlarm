@@ -21,10 +21,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      # Gradle 8.14.9 (dernière 8.x stable ; Android Gradle Plugin 8.7.3 exige au moins 8.9). Pas de wrapper à maintenir.
+      # Gradle 9.9.4 (Android Gradle Plugin 9.5 exige au moins 9.6). Pas de wrapper à maintenir.
       - uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '8.14.9'
+          gradle-version: '9.9.4'
 
       - name: Clé de signature (si les secrets sont définis)
         if: env.KEYSTORE_B64 != ''

@@ -1,5 +1,4 @@
-// Versions : Android Gradle Plugin 8.7.3 (Gradle 8.9 minimum, API 35 maximum), Kotlin 2.0.21.
+// Android Gradle Plugin 9.5.3 : Gradle 9.6 minimum, Kotlin intégré (pas de plugin kotlin-android).
 plugins {
-    id("com.android.application") version "8.7.3" apply false
-    id("org.jetbrains.kotlin.android") version "2.0.21" apply false
+    id("com.android.application") version "9.5.3" apply false
 }
