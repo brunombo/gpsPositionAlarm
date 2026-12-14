@@ -84,5 +84,5 @@ Le flux produit alors un APK « release » signé.
 
 ## Versions
 
-Android Gradle Plugin 8.7.3, Gradle 8.11.1, Kotlin 2.0.21, JDK 17, compileSdk / targetSdk 35,
+Android Gradle Plugin 9.5.3, Gradle 9.9.4, Kotlin intégré à AGP (2.2.10), JDK 17, compileSdk / targetSdk 35,
 minSdk 26 (Android 8), osmdroid 6.1.20. Aucun service Google Play ni clé d'API.
