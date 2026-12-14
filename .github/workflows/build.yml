@@ -1,4 +1,4 @@
-name: Construire l'APK
+name: Construire l'APK et l'AAB
 
 on:
   push:
@@ -32,13 +32,13 @@ jobs:
           echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/alarme.jks"
           echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/alarme.jks" >> "$GITHUB_ENV"
 
-      - name: APK signé (release)
+      - name: APK et AAB signés (release)
         if: env.KEYSTORE_B64 != ''
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: gradle --no-daemon assembleRelease
+        run: gradle --no-daemon assembleRelease bundleRelease
 
       - name: APK de débogage (aucune clé définie)
         if: env.KEYSTORE_B64 == ''
@@ -48,4 +48,12 @@ jobs:
         with:
           name: alarme-proximite-apk
           path: app/build/outputs/apk/**/*.apk
+          if-no-files-found: error
+
+      # L'AAB (format exigé par Google Play) n'existe que si la clé de signature est définie.
+      - uses: actions/upload-artifact@v7
+        if: env.KEYSTORE_B64 != ''
+        with:
+          name: alarme-proximite-aab
+          path: app/build/outputs/bundle/release/*.aab
           if-no-files-found: error

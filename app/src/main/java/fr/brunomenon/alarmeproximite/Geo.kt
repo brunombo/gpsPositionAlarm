@@ -57,7 +57,7 @@ object Geo {
         val c = URL(url).openConnection() as HttpURLConnection
         c.connectTimeout = 10_000
         c.readTimeout = 10_000
-        c.setRequestProperty("User-Agent", "AlarmeProximite/1.0 (Android)")
+        c.setRequestProperty("User-Agent", "AlarmeProximite/1.1 (Android; fr.brunomenon.alarmeproximite)")
         try {
             if (c.responseCode !in 200..299) throw IOException("HTTP ${c.responseCode}")
             return JSONObject(c.inputStream.bufferedReader().use { it.readText() })

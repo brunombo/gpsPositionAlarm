@@ -32,6 +32,7 @@ import org.osmdroid.events.MapEventsReceiver
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
+import org.osmdroid.views.overlay.CopyrightOverlay
 import org.osmdroid.views.overlay.MapEventsOverlay
 import org.osmdroid.views.overlay.Marker
 import org.osmdroid.views.overlay.Polygon
@@ -153,6 +154,8 @@ class MainActivity : Activity() {
             controller.setZoom(6.0)
             controller.setCenter(GeoPoint(46.6, 2.4))
             contentDescription = "Carte. Touchez un point pour en faire la destination."
+            // Attribution OpenStreetMap exigée par la politique d'usage des tuiles.
+            overlays.add(CopyrightOverlay(this@MainActivity).apply { setAlignBottom(true); setAlignRight(true) })
             overlays.add(0, MapEventsOverlay(object : MapEventsReceiver {
                 override fun singleTapConfirmedHelper(p: GeoPoint): Boolean {
                     choisirPoint(p.latitude, p.longitude)
@@ -463,9 +466,8 @@ class MainActivity : Activity() {
         val pm = getSystemService(PowerManager::class.java)
         if (pm != null && !pm.isIgnoringBatteryOptimizations(packageName)) {
             reglages.addView(bouton("Ne pas restreindre la batterie (recommandé)", primaire = false) {
-                @SuppressLint("BatteryLife")
-                val i = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName"))
-                startActivity(i)
+                // Ouvre la liste des applis non optimisées (aucune permission spéciale, conforme à Google Play).
+                startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
             })
         }
         if (Build.VERSION.SDK_INT >= 34) {

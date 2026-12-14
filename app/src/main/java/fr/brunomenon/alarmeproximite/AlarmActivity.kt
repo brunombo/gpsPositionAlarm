@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.WindowManager
+import android.window.OnBackInvokedDispatcher
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -61,9 +62,18 @@ class AlarmActivity : Activity() {
             addView(couper)
         })
         couper.requestFocus()
+
+        // Retour : coupe aussi l'alarme. Sous Android 13+, le retour prédictif
+        // n'appelle plus onBackPressed (obligatoire avec targetSdk 36).
+        if (Build.VERSION.SDK_INT >= 33) {
+            onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT) {
+                couperEtFermer()
+            }
+        }
     }
 
-    @Deprecated("Bouton retour : coupe aussi l'alarme")
+    // Android 8 à 12 : le retour passe encore par onBackPressed.
+    @Deprecated("Conservé pour Android < 13")
     override fun onBackPressed() {
         couperEtFermer()
     }
